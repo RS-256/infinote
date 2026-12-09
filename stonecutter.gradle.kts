@@ -11,7 +11,7 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version "1.1.0" apply false
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 
 // Make newer versions be published last
@@ -52,7 +52,8 @@ val releaseVersions = listOf(
     "1.21.5",
     "1.21.9",
     "1.21.11",
-    "26.3"
+    "26.3",
+    "26.4"
 )
 
 extra["publish.changelogReleaseVersion"] = releaseVersions.last()
