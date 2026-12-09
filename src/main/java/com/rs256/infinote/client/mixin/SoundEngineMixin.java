@@ -19,6 +19,10 @@ public abstract class SoundEngineMixin {
             )
     )
     private float infinote_clamp(SoundEngine instance, SoundInstance soundInstance) {
-        return Mth.clamp(soundInstance.getPitch(), 0.03125f, 32.0f);
+        //? if <=26.3 {
+        /*return Mth.clamp(soundInstance.getPitch(), 0.03125f, 32.0f);
+        *///?} else {
+        return Math.clamp(soundInstance.getPitch(), 0.03125f, 32.0f);
+        //?}
     }
 }
