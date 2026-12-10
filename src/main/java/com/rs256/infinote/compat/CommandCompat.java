@@ -8,7 +8,11 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.coordinates.Coordinates;
-import net.minecraft.commands.synchronization.SuggestionProviders;
+//? if <= 26.3 {
+/*import net.minecraft.commands.synchronization.SuggestionProviders;
+*///?} else {
+import net.minecraft.commands.suggestions.SuggestAvailableSounds;
+//?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 //? if >=1.19 {
@@ -16,15 +20,15 @@ import net.minecraft.commands.CommandBuildContext;
 //?}
 
 public class CommandCompat {
-    //? if <=1.21.5 {
-    /*public static SuggestionProvider<CommandSourceStack> soundSuggestionProviders() {
-        return SuggestionProviders.AVAILABLE_SOUNDS;
-    }
-     *///?} else {
     public static SuggestionProvider<CommandSourceStack> soundSuggestionProviders() {
-        return SuggestionProviders.cast(SuggestionProviders.AVAILABLE_SOUNDS);
+        //? if <=1.21.5 {
+        /*return SuggestionProviders.AVAILABLE_SOUNDS;
+         *///?} else if <=26.3 {
+        /*return SuggestionProviders.cast(SuggestionProviders.AVAILABLE_SOUNDS);
+         *///?} else {
+        return SuggestAvailableSounds.suggestAvailableSounds();
+        //?}
     }
-    //?}
 
     // Holds the command build context, which only exists since 1.19, so command trees stay version agnostic.
     public static final class BuildContext {
