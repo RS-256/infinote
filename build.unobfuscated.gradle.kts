@@ -146,6 +146,15 @@ tasks {
         dependsOn("build")
     }
 
+    // Used by root task buildAllVersionsTemp: build/libs/temp/ is cleared first, then every version copies here
+    register<Copy>("buildAndCollectTemp") {
+        group = "build"
+        from(jar.map { it.archiveFile })
+        into(rootProject.layout.buildDirectory.dir("libs/temp"))
+        dependsOn("build")
+        mustRunAfter(":cleanTempLibs")
+    }
+
     register<Copy>("buildAndCollectSources") {
         group = "build"
         from(jar.map { it.archiveFile })

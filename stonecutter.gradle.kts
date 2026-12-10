@@ -56,12 +56,28 @@ val releaseVersions = listOf(
     "26.4"
 )
 
+// All versions registered in settings.gradle.kts (not only releaseVersions)
+val allVersions = stonecutter.versions.map { it.project }
+
 extra["publish.changelogReleaseVersion"] = releaseVersions.last()
 
 tasks.register("buildReleaseRemapped") {
     group = "build"
     description = "Build remapped jars only for release representative versions."
     dependsOn(releaseVersions.map { v -> ":$v:buildAndCollectRemapped" })
+}
+
+tasks.register<Delete>("cleanTempLibs") {
+    group = "build"
+    description = "Deletes build/libs/temp/."
+    delete(layout.buildDirectory.dir("libs/temp"))
+}
+
+tasks.register("buildAllVersionsTemp") {
+    group = "build"
+    description = "Clears build/libs/temp/ and builds jars of every stonecutter version into it."
+    dependsOn("cleanTempLibs")
+    dependsOn(allVersions.map { v -> ":$v:buildAndCollectTemp" })
 }
 
 @DisableCachingByDefault(because = "Publishes artifacts to GitHub Releases.")
