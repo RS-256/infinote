@@ -35,15 +35,15 @@ public class InfinoteCommand {
                                         .then(CommandCompat.blockArgument("block", buildContext)
                                                 .then(IdCompat.commandArgument("sound")
                                                         .suggests(CommandCompat.soundSuggestionProviders())
-                                                        .then(Commands.argument("category", StringArgumentType.word())
+                                                        .then(Commands.argument("category", CommandCompat.wordArgument())
                                                                 .suggests((commandContext, builder) -> {
                                                                     for (SoundSource cat : SoundSource.values()) {
                                                                         builder.suggest(cat.name().toLowerCase());
                                                                     }
                                                                     return builder.buildFuture();
                                                                 })
-                                                                .then(Commands.argument("pitchShift", FloatArgumentType.floatArg(-48))
-                                                                        .then(Commands.argument("volume", FloatArgumentType.floatArg(0))
+                                                                .then(Commands.argument("pitchShift", CommandCompat.floatArgument(-48))
+                                                                        .then(Commands.argument("volume", CommandCompat.floatArgument(0))
                                                                                 .executes(commandContext -> {
                                                                                     String blockId = RegistryCompat.getKey(BlockStateArgument.getBlock(commandContext, "block").getState().getBlock());
                                                                                     String soundId = IdCompat.normalize(IdCompat.idArgumentGetIdString(commandContext, "sound"));
@@ -74,9 +74,9 @@ public class InfinoteCommand {
                                 )
                                 .then(Commands.literal("list")
                                         .executes(commandContext -> executeList(commandContext.getSource(), 1, 16))
-                                        .then(Commands.argument("page", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("page", CommandCompat.integerArgument(1))
                                                 .executes(commandContext -> executeList(commandContext.getSource(), IntegerArgumentType.getInteger(commandContext, "page"), 16))
-                                                .then(Commands.argument("pageSize", IntegerArgumentType.integer(1, 20))
+                                                .then(Commands.argument("pageSize", CommandCompat.integerArgument(1, 20))
                                                         .executes(commandContext -> executeList(
                                                                 commandContext.getSource(),
                                                                 IntegerArgumentType.getInteger(commandContext, "page"),
@@ -119,9 +119,9 @@ public class InfinoteCommand {
                                 )
                                 .then(Commands.literal("list")
                                         .executes(commandContext -> executeBypassList(commandContext.getSource(), 1, 16))
-                                        .then(Commands.argument("page", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("page", CommandCompat.integerArgument(1))
                                                 .executes(commandContext -> executeBypassList(commandContext.getSource(), IntegerArgumentType.getInteger(commandContext, "page"), 16))
-                                                .then(Commands.argument("pageSize", IntegerArgumentType.integer(1, 20))
+                                                .then(Commands.argument("pageSize", CommandCompat.integerArgument(1, 20))
                                                         .executes(commandContext -> executeBypassList(
                                                                 commandContext.getSource(),
                                                                 IntegerArgumentType.getInteger(commandContext, "page"),
@@ -136,7 +136,7 @@ public class InfinoteCommand {
                         )
                         .then(Commands.literal("import")
                                 .then(Commands.literal("notebetterfabric")
-                                        .then(Commands.argument("path", StringArgumentType.word())
+                                        .then(Commands.argument("path", CommandCompat.wordArgument())
                                                 .executes(commandContext -> {
                                                     String fileName = StringArgumentType.getString(commandContext, "path");
                                                     return executeImportNotebetterFabric(commandContext.getSource(), fileName);
@@ -144,7 +144,7 @@ public class InfinoteCommand {
                                         )
                                 )
                                 .then(Commands.literal("notebetter")
-                                        .then(Commands.argument("path", StringArgumentType.word())
+                                        .then(Commands.argument("path", CommandCompat.wordArgument())
                                                 .executes(commandContext -> {
                                                     String fileName = StringArgumentType.getString(commandContext, "path");
                                                     return executeImportNotebetter(commandContext.getSource(), fileName);
@@ -155,7 +155,7 @@ public class InfinoteCommand {
                         .then(Commands.literal("transpose")
                                 .then(Commands.argument("from", BlockPosArgument.blockPos())
                                         .then(Commands.argument("to", BlockPosArgument.blockPos())
-                                                .then(Commands.argument("pitchTransposer", IntegerArgumentType.integer())
+                                                .then(Commands.argument("pitchTransposer", CommandCompat.integerArgument())
                                                         .executes(
                                                                 context -> {
                                                                     BlockPos from = CommandCompat.getBlockPos(context, "from");

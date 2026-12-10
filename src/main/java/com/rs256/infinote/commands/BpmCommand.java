@@ -18,8 +18,8 @@ public class BpmCommand {
         dispatcher.register(
                 Commands.literal("bpm")
                         .then(Commands.literal("set")
-                                .then(Commands.argument("bpm", FloatArgumentType.floatArg(0.0F))
-                                        .then(Commands.argument("tickPerQuarter", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("bpm", CommandCompat.floatArgument(0.0F))
+                                        .then(Commands.argument("tickPerQuarter", CommandCompat.integerArgument(1))
                                                 .executes(context -> {
                                                     float bpm = FloatArgumentType.getFloat(context, "bpm");
                                                     int tickPerQuarter = IntegerArgumentType.getInteger(context, "tickPerQuarter");
