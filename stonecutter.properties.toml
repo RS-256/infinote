@@ -4,8 +4,8 @@ mod.name    = "infinote"
 mod.version = "1.6.0"
 mod.group   = "com.rs256"
 
-deps.fabric_loader = "0.19.3"
-build.fabric_loader = ">=0.19.3"
+deps.fabric_loader = "0.20.0"
+build.fabric_loader = ">=0.20.0"
 
 build.fabric_api = "*"
 
