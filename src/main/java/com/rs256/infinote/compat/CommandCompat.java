@@ -4,6 +4,8 @@ import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.blocks.BlockInput;
@@ -16,6 +18,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 *///?} else {
 import net.minecraft.commands.suggestions.SuggestAvailableSounds;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.FloatArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.StringArgument;
@@ -26,6 +29,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.commands.CommandBuildContext;
 //?}
 
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
+
 public class CommandCompat {
     public static SuggestionProvider<CommandSourceStack> soundSuggestionProviders() {
         //? if <=1.21.5 {
@@ -35,6 +41,21 @@ public class CommandCompat {
          *///?} else {
         return SuggestAvailableSounds.suggestAvailableSounds();
         //?}
+    }
+
+    public static SuggestionProvider<CommandSourceStack> suggestStrings(Supplier<? extends Iterable<String>> values) {
+        //? if <=26.3 {
+        /*return (commandContext, builder) -> suggestAll(values, builder);
+         *///?} else {
+        return SuggestionProviders.serverOnly((server, commandContext, builder) -> suggestAll(values, builder));
+        //?}
+    }
+
+    private static CompletableFuture<Suggestions> suggestAll(Supplier<? extends Iterable<String>> values, SuggestionsBuilder builder) {
+        for (String value : values.get()) {
+            builder.suggest(value);
+        }
+        return builder.buildFuture();
     }
 
     // Holds the command build context, which only exists since 1.19, so command trees stay version agnostic.

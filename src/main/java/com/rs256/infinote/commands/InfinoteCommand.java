@@ -36,12 +36,13 @@ public class InfinoteCommand {
                                                 .then(IdCompat.commandArgument("sound")
                                                         .suggests(CommandCompat.soundSuggestionProviders())
                                                         .then(Commands.argument("category", CommandCompat.wordArgument())
-                                                                .suggests((commandContext, builder) -> {
+                                                                .suggests(CommandCompat.suggestStrings(() -> {
+                                                                    List<String> categories = new ArrayList<>();
                                                                     for (SoundSource cat : SoundSource.values()) {
-                                                                        builder.suggest(cat.name().toLowerCase());
+                                                                        categories.add(cat.name().toLowerCase());
                                                                     }
-                                                                    return builder.buildFuture();
-                                                                })
+                                                                    return categories;
+                                                                }))
                                                                 .then(Commands.argument("pitchShift", CommandCompat.floatArgument(-48))
                                                                         .then(Commands.argument("volume", CommandCompat.floatArgument(0))
                                                                                 .executes(commandContext -> {
@@ -60,12 +61,7 @@ public class InfinoteCommand {
                                 )
                                 .then(Commands.literal("remove")
                                         .then(CommandCompat.blockArgument("block", buildContext)
-                                                .suggests((commandContext, builder) -> {
-                                                    for (String key : InfinoteConfig.BLOCK_SOUNDS.keySet()) {
-                                                        builder.suggest(key);
-                                                    }
-                                                    return builder.buildFuture();
-                                                })
+                                                .suggests(CommandCompat.suggestStrings(() -> InfinoteConfig.BLOCK_SOUNDS.keySet()))
                                                 .executes(commandContext -> {
                                                     String blockId = RegistryCompat.getKey(BlockStateArgument.getBlock(commandContext, "block").getState().getBlock());
                                                     return executeRemove(commandContext.getSource(), blockId);
@@ -105,12 +101,7 @@ public class InfinoteCommand {
                                 )
                                 .then(Commands.literal("remove")
                                         .then(CommandCompat.blockArgument("block", buildContext)
-                                                .suggests((commandContext, builder) -> {
-                                                    for (String key : InfinoteConfig.BYPASS_BLOCKS_COMPILED) {
-                                                        builder.suggest(key);
-                                                    }
-                                                    return builder.buildFuture();
-                                                })
+                                                .suggests(CommandCompat.suggestStrings(() -> InfinoteConfig.BYPASS_BLOCKS_COMPILED))
                                                 .executes(commandContext -> {
                                                     String blockId = RegistryCompat.getKey(BlockStateArgument.getBlock(commandContext, "block").getState().getBlock());
                                                     return executeBypassRemove(commandContext.getSource(), blockId);
