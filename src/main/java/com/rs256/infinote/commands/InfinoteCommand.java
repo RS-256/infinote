@@ -269,7 +269,10 @@ public class InfinoteCommand {
                             .append(blockId)
                             .withStyle(ChatFormatting.AQUA)
                             .append(ComponentCompat.literal(" -> ").withStyle(ChatFormatting.GRAY))
-                            .append(ComponentCompat.literal(config.sound).withStyle(ChatFormatting.GREEN))
+                            .append(ComponentCompat.literal(config.sound)
+                                    .withStyle(style -> style
+                                            .withColor(ChatFormatting.GREEN)
+                                            .withClickEvent(ComponentCompat.withClickSuggestCommand("/infinote instrument get " + blockId))))
             );
         }
 
