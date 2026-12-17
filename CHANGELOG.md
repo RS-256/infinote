@@ -1,13 +1,10 @@
-## v1.6.1
+## v1.6.2
 
 ### Added
 
-- New support version; mc26.4
+- New support version; mc26.4.1
+- suggest instrument getter in the instrument list
 
 ### Fixed
 
-- now display actual mod version, why is so that
-
 ### Changed
-
-- dependency update; now require fabric loader 0.20.0
